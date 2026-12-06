@@ -1,7 +1,8 @@
 # Regenerates both resume PDFs from their HTML pages using headless Chrome.
 # Each PDF and its page share one source file, so they cannot drift apart.
 #   index.html    -> TyMoore_Resume.pdf          (Applied AI resume)
-#   sysadmin.html -> TyMoore_Resume_Systems.pdf  (Windows/Linux systems engineer resume)
+# shortcut: TyMoore_Resume_Systems.pdf is now a copy of Documents/resume_info/TyMoore_Resume_SysAdmin_2026-12.pdf,
+#   not built from sysadmin.html (that page is older). Re-add the pair once sysadmin.html matches the 2026-12 resume.
 
 $ErrorActionPreference = 'Stop'
 
@@ -18,8 +19,7 @@ if (-not $chrome) { throw 'Chrome or Edge not found. Install one, or edit the pa
 Write-Host "Rendering with: $chrome"
 
 $pairs = @(
-    @{ Html = 'index.html';    Pdf = 'TyMoore_Resume.pdf' },
-    @{ Html = 'sysadmin.html'; Pdf = 'TyMoore_Resume_Systems.pdf' }
+    @{ Html = 'index.html';    Pdf = 'TyMoore_Resume.pdf' }
 )
 
 foreach ($p in $pairs) {
